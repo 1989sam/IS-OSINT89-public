@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IS-OSINT89</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <button id="btnBack" class="ico hidden" aria-label="Retour">←</button>
+  <img src="icon.png" alt="" class="logo" id="logo">
+  <div class="htxt">
+    <div id="hTitle">IS-OSINT89</div>
+    <div id="hSub">Boîte à outils OSINT</div>
+  </div>
+  <button id="btnUpdate" class="ico" aria-label="Mettre à jour">⟳</button>
+</header>
+
+<main id="view"></main>
+
+<nav id="tabs">
+  <button data-tab="home" class="on"><span>▦</span>Catégories</button>
+  <button data-tab="favs"><span>★</span>Favoris</button>
+  <button data-tab="settings"><span>⚙</span>Réglages</button>
+</nav>
+
+<div id="sheetBg" class="hidden"></div>
+<div id="sheet" class="hidden" role="dialog"></div>
+
+<div id="busy" class="hidden">
+  <div class="busyBox">
+    <div class="spin"></div>
+    <div id="busyTxt">Téléchargement…</div>
+    <div class="bar"><div id="busyBar"></div></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

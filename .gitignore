@@ -1,0 +1,11 @@
+build/
+app/build/
+.gradle/
+.idea/
+local.properties
+*.iml
+/IS-OSINT.apk
+# Cle de signature et mot de passe : jamais sur GitHub
+signature/
+*.jks
+*.keystore

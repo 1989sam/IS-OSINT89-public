@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Cle de signature : jamais dans le depot.
+// Mot de passe : variable KS_PASS, sinon fichier local signature/signature.properties (motDePasse=...)
+def cleFichier = rootProject.file('signature/is-osint.jks')
+def cleProps = new Properties()
+def propsFichier = rootProject.file('signature/signature.properties')
+if (propsFichier.exists()) propsFichier.withInputStream { cleProps.load(it) }
+def clePass = System.getenv('KS_PASS') ?: cleProps.getProperty('motDePasse')
+def cleDispo = cleFichier.exists() && clePass
+
+android {
+    namespace 'be.isosint.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'be.isosint.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 4
+        versionName '1.3'
+    }
+
+    signingConfigs {
+        if (cleDispo) {
+            isosint {
+                storeFile cleFichier
+                storePassword clePass
+                keyAlias 'is-osint'
+                keyPassword clePass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (cleDispo) signingConfig signingConfigs.isosint
+        }
+        debug {
+            if (cleDispo) signingConfig signingConfigs.isosint
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
